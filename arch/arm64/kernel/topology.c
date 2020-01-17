@@ -58,6 +58,16 @@ static void set_capacity_scale(unsigned int cpu, unsigned long capacity)
 	per_cpu(cpu_scale, cpu) = capacity;
 }
 
+/*
+ * This function returns the logic cpu number of the node.
+ * There are basically three kinds of return values:
+ * (1) logic cpu number which is > 0.
+ * (2) -ENODEV when the device tree(DT) node is valid and found in the DT but
+ * there is no possible logical CPU in the kernel to match. This happens
+ * when CONFIG_NR_CPUS is configure to be smaller than the number of
+ * CPU nodes in DT. We need to just ignore this case.
+ * (3) -1 if the node does not exist in the device tree
+ */
 static int __init get_cpu_for_node(struct device_node *node)
 {
 	struct device_node *cpu_node;
@@ -74,10 +84,11 @@ static int __init get_cpu_for_node(struct device_node *node)
 		}
 	}
 
-	pr_crit("Unable to find CPU node for %s\n", cpu_node->full_name);
+	pr_info("CPU node for %s exist but the possible cpu range is :%*pbl\n",
+		cpu_node->full_name, cpumask_pr_args(cpu_possible_mask));
 
 	of_node_put(cpu_node);
-	return -1;
+	return -ENODEV;
 }
 
 static int __init parse_core(struct device_node *core, int cluster_id,
@@ -99,7 +110,7 @@ static int __init parse_core(struct device_node *core, int cluster_id,
 				cpu_topology[cpu].cluster_id = cluster_id;
 				cpu_topology[cpu].core_id = core_id;
 				cpu_topology[cpu].thread_id = i;
-			} else {
+			} else if (cpu != -ENODEV) {
 				pr_err("%s: Can't get CPU for thread\n",
 				       t->full_name);
 				of_node_put(t);
@@ -120,7 +131,7 @@ static int __init parse_core(struct device_node *core, int cluster_id,
 
 		cpu_topology[cpu].cluster_id = cluster_id;
 		cpu_topology[cpu].core_id = core_id;
-	} else if (leaf) {
+	} else if (leaf && cpu != -ENODEV) {
 		pr_err("%s: Can't get CPU for leaf core\n", core->full_name);
 		return -EINVAL;
 	}
