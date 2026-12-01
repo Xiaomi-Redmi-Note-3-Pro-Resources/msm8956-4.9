@@ -3,6 +3,9 @@
  */
 
 &qpnp_smbcharger {
+	/* the LED is on the AW2013, not on the charger */
+	/delete-property/ qcom,chg-led-support;
+	/delete-property/ qcom,chg-led-sw-controls;
 	qcom,float-voltage-mv = <4400>;
 	qcom,iterm-ma = <150>;
 	qcom,fastchg-current-comp = <900>;
