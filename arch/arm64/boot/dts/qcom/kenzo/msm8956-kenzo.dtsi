@@ -94,3 +94,9 @@
 		"MIC BIAS3", "Secondary Mic",
 		"Lineout_4 amp", "LINEOUT4";
 };
+
+&slim_msm {
+	tasha_codec {
+		qcom,cdc-micbias2-mv = <2000>;
+	};
+};
