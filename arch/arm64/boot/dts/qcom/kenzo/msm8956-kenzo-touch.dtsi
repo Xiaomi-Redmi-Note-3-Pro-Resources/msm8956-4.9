@@ -99,3 +99,19 @@
 		atmel,i2c-pull-up;
 	};
 };
+
+/*
+ * Recents, home and back are touch areas of the FocalTech panel below the
+ * screen; this tells Android where they are.
+ */
+&soc {
+	gen-vkeys {
+		compatible = "qcom,gen-vkeys";
+		label = "ft5x06_ts";
+		qcom,disp-maxx = <1080>;
+		qcom,disp-maxy = <1920>;
+		qcom,panel-maxx = <1080>;
+		qcom,panel-maxy = <2200>;
+		qcom,key-codes = <139 172 158>;
+	};
+};
