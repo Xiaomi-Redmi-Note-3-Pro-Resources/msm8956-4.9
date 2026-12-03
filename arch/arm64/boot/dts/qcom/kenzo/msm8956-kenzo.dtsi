@@ -22,6 +22,7 @@
 #include "msm8956-kenzo-touch.dtsi"
 #include "msm8956-kenzo-fingerprint.dtsi"
 #include "msm8956-kenzo-ir.dtsi"
+#include "msm8956-kenzo-camera.dtsi"
 
 &i2c_6 {
 	/* RGB notification LED */
