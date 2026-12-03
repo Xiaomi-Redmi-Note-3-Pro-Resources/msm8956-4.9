@@ -708,22 +708,11 @@ static DEVICE_ATTR(pocket, 0664,
 
 static int ft5x06_report_gesture_doubleclick(struct input_dev *ip_dev)
 {
-	int i;
-
-	for (i = 0; i < 2; i++) {
-		input_mt_slot(ip_dev, FT_GESTURE_DEFAULT_TRACKING_ID);
-		input_mt_report_slot_state(ip_dev, MT_TOOL_FINGER, 1);
-		input_report_abs(ip_dev, ABS_MT_POSITION_X,
-					FT_GESTURE_DOUBLECLICK_COORD_X);
-		input_report_abs(ip_dev, ABS_MT_POSITION_Y,
-					FT_GESTURE_DOUBLECLICK_COORD_Y);
-		input_mt_report_pointer_emulation(ip_dev, false);
-		input_sync(ip_dev);
-		input_mt_slot(ip_dev, FT_GESTURE_DEFAULT_TRACKING_ID);
-		input_mt_report_slot_state(ip_dev, MT_TOOL_FINGER, 0);
-		input_mt_report_pointer_emulation(ip_dev, false);
-		input_sync(ip_dev);
-	}
+	/* a touch would not wake Android; a wake key does */
+	input_report_key(ip_dev, KEY_WAKEUP, 1);
+	input_sync(ip_dev);
+	input_report_key(ip_dev, KEY_WAKEUP, 0);
+	input_sync(ip_dev);
 	return 0;
 }
 
@@ -2362,6 +2351,8 @@ static int ft5x06_ts_probe(struct i2c_client *client,
 	__set_bit(EV_KEY, input_dev->evbit);
 	__set_bit(EV_ABS, input_dev->evbit);
 	__set_bit(BTN_TOUCH, input_dev->keybit);
+	if (ft5x06_gesture_support_enabled() && pdata->gesture_support)
+		input_set_capability(input_dev, EV_KEY, KEY_WAKEUP);
 	__set_bit(INPUT_PROP_DIRECT, input_dev->propbit);
 
 	input_mt_init_slots(input_dev, pdata->num_max_touches, 0);
@@ -2481,7 +2472,7 @@ static int ft5x06_ts_probe(struct i2c_client *client,
 		}
 
 		gesture_pdata->dev = device_create(gesture_pdata->gesture_class,
-				NULL, 0, NULL, "gesture_ft5x06");
+				NULL, 0, NULL, "gesture_ts");
 		if (IS_ERR(gesture_pdata->dev)) {
 			err = PTR_ERR(gesture_pdata->dev);
 			dev_err(&client->dev, "Failed to create device.\n");
