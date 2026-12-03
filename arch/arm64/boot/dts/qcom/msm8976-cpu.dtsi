@@ -58,7 +58,7 @@
 			compatible = "arm,cortex-a53", "arm,armv8";
 			reg = <0x0>;
 			enable-method = "psci";
-			efficiency = <678>;
+			efficiency = <1024>;
 			sched-energy-costs = <&CPU_COST_0 &CLUSTER_COST_0>;
 			next-level-cache = <&L2_0>;
 			#cooling-cells = <2>;
@@ -83,7 +83,7 @@
 			compatible = "arm,cortex-a53", "arm,armv8";
 			reg = <0x1>;
 			enable-method = "psci";
-			efficiency = <678>;
+			efficiency = <1024>;
 			sched-energy-costs = <&CPU_COST_0 &CLUSTER_COST_0>;
 			next-level-cache = <&L2_0>;
 			#cooling-cells = <2>;
@@ -102,7 +102,7 @@
 			compatible = "arm,cortex-a53", "arm,armv8";
 			reg = <0x2>;
 			enable-method = "psci";
-			efficiency = <678>;
+			efficiency = <1024>;
 			sched-energy-costs = <&CPU_COST_0 &CLUSTER_COST_0>;
 			next-level-cache = <&L2_0>;
 			#cooling-cells = <2>;
@@ -121,7 +121,7 @@
 			compatible = "arm,cortex-a53", "arm,armv8";
 			reg = <0x3>;
 			enable-method = "psci";
-			efficiency = <678>;
+			efficiency = <1024>;
 			sched-energy-costs = <&CPU_COST_0 &CLUSTER_COST_0>;
 			next-level-cache = <&L2_0>;
 			#cooling-cells = <2>;
@@ -140,7 +140,7 @@
 			compatible = "arm,cortex-a72", "arm,armv8";
 			reg = <0x100>;
 			enable-method = "psci";
-			efficiency = <1024>;
+			efficiency = <1830>;
 			sched-energy-costs = <&CPU_COST_1 &CLUSTER_COST_1>;
 			next-level-cache = <&L2_1>;
 			#cooling-cells = <2>;
@@ -165,7 +165,7 @@
 			compatible = "arm,cortex-a72", "arm,armv8";
 			reg = <0x101>;
 			enable-method = "psci";
-			efficiency = <1024>;
+			efficiency = <1830>;
 			sched-energy-costs = <&CPU_COST_1 &CLUSTER_COST_1>;
 			next-level-cache = <&L2_1>;
 			#cooling-cells = <2>;
@@ -184,7 +184,7 @@
 			compatible = "arm,cortex-a72", "arm,armv8";
 			reg = <0x102>;
 			enable-method = "psci";
-			efficiency = <1024>;
+			efficiency = <1830>;
 			sched-energy-costs = <&CPU_COST_1 &CLUSTER_COST_1>;
 			next-level-cache = <&L2_1>;
 			#cooling-cells = <2>;
@@ -203,7 +203,7 @@
 			compatible = "arm,cortex-a72", "arm,armv8";
 			reg = <0x103>;
 			enable-method = "psci";
-			efficiency = <1024>;
+			efficiency = <1830>;
 			sched-energy-costs = <&CPU_COST_1 &CLUSTER_COST_1>;
 			next-level-cache = <&L2_1>;
 			#cooling-cells = <2>;
@@ -233,7 +233,7 @@
 				1401600  501
 			>;
 			idle-cost-data = <
-				100 80 60 40
+				10 8 6 4
 			>;
 		};
 		CPU_COST_1: core-cost1 {
