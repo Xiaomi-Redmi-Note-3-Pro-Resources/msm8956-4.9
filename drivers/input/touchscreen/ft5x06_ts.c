@@ -898,8 +898,9 @@ static irqreturn_t ft5x06_ts_interrupt(int irq, void *dev_id)
 		if (!num_touches && !status && !id)
 			break;
 
+		/* a finger on a switched-off key must not hide the fingers after it */
 		if (y == 2100 && data->keypad_mode)
-			break;
+			continue;
 
 		input_mt_slot(ip_dev, id);
 		if (status == FT_TOUCH_DOWN || status == FT_TOUCH_CONTACT) {
